@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Just For You - Little Surprise</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=Quicksand:wght@500;600;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: linear-gradient(155deg, #fffdf9 0%, #fff4ef 45%, #fde8e2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Kalam', cursive;
+    color: #5c3a3a;
+    position: relative;
+  }
+
+  /* Floating subtle sparkles & mini hearts */
+  .bg-particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatParticle 6s ease-in-out infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes floatParticle {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-16px) scale(1.1); }
+  }
+
+  /* Screen 1: Envelope Intro */
+  #introScreen {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 88%;
+    max-width: 370px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .envelope-wrap {
+    position: relative;
+    width: 145px;
+    height: 115px;
+    margin-bottom: 24px;
+    animation: envBob 3s ease-in-out infinite;
+  }
+
+  @keyframes envBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .env-back {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 145px;
+    height: 85px;
+    background: #f6b2c6;
+    border-radius: 6px;
+  }
+
+  .env-flap-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 72.5px solid transparent;
+    border-right: 72.5px solid transparent;
+    border-bottom: 32px solid #f4a4bc;
+  }
+
+  .env-letter {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    width: 117px;
+    height: 76px;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 12px;
+    font-family: 'Kalam', cursive;
+    font-size: 16px;
+    color: #5c3a3a;
+    transform: rotate(-2deg);
+  }
+
+  .env-pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 72.5px solid #f9c4d4;
+    border-right: 72.5px solid #f7b8cb;
+    border-top: 44px solid transparent;
+    border-bottom: 41px solid #f5aec3;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .intro-heading {
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.25;
+    color: #563636;
+    margin-bottom: 12px;
+  }
+
+  .intro-sub {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #8c6b6b;
+    max-width: 280px;
+    margin-bottom: 26px;
+  }
+
+  .open-btn {
+    background: linear-gradient(135deg, #f2799b, #eb648b);
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-family: 'Kalam', cursive;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(235, 100, 139, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .open-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Screen 2: Notebook Lyrics Player */
+  #playerScreen {
+    display: none;
+    position: relative;
+    z-index: 10;
+    width: 88%;
+    max-width: 365px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .notebook-card {
+    position: relative;
+    width: 100%;
+    min-height: 495px;
+    background-color: #fffcf9;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 29px,
+      #f3e7e4 30px
+    );
+    border-radius: 22px;
+    padding: 26px 20px 30px;
+    box-shadow: 0 18px 45px rgba(145, 95, 95, 0.12), 0 2px 8px rgba(0,0,0,0.03);
+    border: 1px solid #f7ebe8;
+    text-align: center;
+  }
+
+  /* Top Pink Washi Tape */
+  .washi-tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1deg);
+    width: 72px;
+    height: 22px;
+    background: rgba(247, 178, 198, 0.85);
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  /* Cute Corner Flowers */
+  .corner-flower {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #f8b3c7;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(242, 121, 155, 0.25);
+  }
+
+  .corner-flower::after {
+    content: '•ᴗ•';
+    font-size: 9px;
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+  }
+
+  .flower-left { top: 10px; left: 10px; transform: rotate(-12deg); }
+  .flower-right { top: 14px; right: 10px; transform: rotate(14deg) scale(0.85); }
+
+  .card-header {
+    font-family: 'Kalam', cursive;
+    font-size: 21px;
+    font-weight: 700;
+    color: #5c3a3a;
+    margin-bottom: 8px;
+  }
+
+  .story-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid #f2dce1;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-family: 'Kalam', cursive;
+    font-size: 13px;
+    color: #6e4a4a;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    margin-bottom: 24px;
+  }
+
+  .ig-icon {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    display: inline-block;
+    position: relative;
+  }
+
+  /* Synchronized Lyrics Container */
+  .lyrics-box {
+    min-height: 148px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 22px;
+    padding: 0 6px;
+  }
+
+  .lyric-prev, .lyric-next {
+    font-family: 'Kalam', cursive;
+    font-size: 13.5px;
+    color: #c5adad;
+    min-height: 20px;
+    transition: all 0.4s ease;
+  }
+
+  .lyric-active {
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.32;
+    color: #543232;
+    margin: 10px 0;
+    transition: all 0.4s ease;
+  }
+
+  .highlight-pink {
+    color: #ec6d92;
+    position: relative;
+    display: inline-block;
+    padding: 0 4px;
+  }
+
+  .highlight-pink::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 7px;
+    background: rgba(246, 174, 196, 0.45);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .end-heart {
+    font-size: 28px;
+    color: #5c3a3a;
+    margin-top: 6px;
+    animation: heartPulse 1.2s infinite;
+  }
+
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+  }
+
+  /* Pink Audio Voice Note Widget */
+  .voice-widget {
+    background: linear-gradient(135deg, #fbd5e0, #f8c4d4);
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 20px rgba(235, 130, 160, 0.22);
+    text-align: left;
+    position: relative;
+  }
+
+  .voice-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .voice-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f59bb5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .voice-label {
+    font-family: 'Kalam', cursive;
+    font-size: 14.5px;
+    color: #5c3a3a;
+  }
+
+  .voice-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .play-pause-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: none;
+    color: #e86b8f;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+  }
+
+  .waveform {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: 1;
+    height: 28px;
+  }
+
+  .bar {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+    transition: background-color 0.2s, height 0.2s;
+  }
+
+  .bar.played {
+    background: #e86b8f;
+  }
+
+  .voice-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-left: 46px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #8c5c69;
+  }
+
+  .replay-btn {
+    margin-top: 16px;
+    background: none;
+    border: none;
+    font-family: 'Kalam', cursive;
+    font-size: 14px;
+    color: #6e4a4a;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Bottom right mute button */
+  .mute-fab {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 20;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(65, 55, 55, 0.8);
+    color: #fff;
+    border: none;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  /* Optional Audio Upload Modal */
+  .audio-setup {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 25;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid #f2d5dc;
+    color: #7a4b56;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<button class="audio-setup" id="addSongBtn">+ ADD SONG AUDIO</button>
+<input type="file" id="songFile" accept="audio/*" style="display:none;">
+
+<!-- SCREEN 1: ENVELOPE -->
+<div id="introScreen">
+  <div class="envelope-wrap">
+    <div class="env-flap-top"></div>
+    <div class="env-back"></div>
+    <div class="env-letter">for you ♡</div>
+    <div class="env-pocket"></div>
+  </div>
+  <h1 class="intro-heading">Hey, I have something for you...</h1>
+  <p class="intro-sub">A little song, a little winter magic, and a whole lot of feelings.</p>
+  <button class="open-btn" id="openBtn">Open My Little Surprise ♡</button>
+</div>
+
+<!-- SCREEN 2: NOTEBOOK LYRICS CARD -->
+<div id="playerScreen">
+  <div class="notebook-card">
+    <div class="washi-tape"></div>
+    <div class="corner-flower flower-left"></div>
+    <div class="corner-flower flower-right"></div>
+
+    <div class="card-header">Just for you</div>
+    <div class="story-pill">
+      <span class="ig-icon"></span>
+      <span>Make this moment a story ✨</span>
+    </div>
+
+    <div class="lyrics-box">
+      <div class="lyric-prev" id="prevLine"></div>
+      <div class="lyric-active" id="activeLine">
+        Tu ego rakhti hai main<br>chod yaar <span class="highlight-pink">wala hoon</span>
+      </div>
+      <div class="lyric-next" id="nextLine">Solah tareekh thi December ki baat</div>
+    </div>
+
+    <div class="voice-widget">
+      <div class="voice-top">
+        <div class="voice-avatar">✿</div>
+        <div class="voice-label">A little message for you ♡</div>
+      </div>
+
+      <div class="voice-controls">
+        <button class="play-pause-btn" id="playPauseBtn">❚❚</button>
+        <div class="waveform" id="waveform"></div>
+      </div>
+
+      <div class="voice-footer">
+        <span id="currTime">0:00</span>
+        <span style="color:#e86b8f;">♥</span>
+        <span id="totalTime">0:26</span>
+      </div>
+    </div>
+
+    <button class="replay-btn" id="replayBtn">↻ Play it once more</button>
+  </div>
+</div>
+
+<button class="mute-fab" id="muteBtn">🔊</button>
+<audio id="bgAudio"></audio>
+
+<script>
+  // Create subtle background sparkles & mini hearts
+  const symbols = ['♥', '✦', '•'];
+  const colors = ['#f49bb4', '#f8c1d0', '#e5b8c4'];
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-particle';
+    el.innerText = symbols[i % symbols.length];
+    el.style.color = colors[i % colors.length];
+    el.style.left = (Math.random() * 92 + 4) + 'vw';
+    el.style.top = (Math.random() * 90 + 5) + 'vh';
+    el.style.fontSize = (9 + Math.random() * 8) + 'px';
+    el.style.animationDelay = (Math.random() * 4) + 's';
+    document.body.appendChild(el);
+  }
+
+  // Build 34 waveform bars
+  const waveform = document.getElementById('waveform');
+  const heights = [35, 65, 50, 85, 95, 45, 70, 40, 90, 60, 75, 100, 55, 40, 80, 90, 50, 70, 85, 45, 60, 95, 75, 40, 65, 85, 50, 75, 90, 60, 45, 70, 50, 35];
+  const bars = [];
+  heights.forEach(h => {
+    const b = document.createElement('div');
+    b.className = 'bar';
+    b.style.height = h + '%';
+    waveform.appendChild(b);
+    bars.push(b);
+  });
+
+  // Exact Lyrics Timeline matching the 26-second reel
+  const lyricsData = [
+    {
+      time: 0,
+      plain: "Tu ego rakhti hai main chod yaar wala hoon",
+      html: 'Tu ego rakhti hai main<br>chod yaar <span class="highlight-pink">wala hoon</span>'
+    },
+    {
+      time: 3.8,
+      plain: "Solah tareekh thi December ki baat",
+      html: 'Solah tareekh thi<br>December <span class="highlight-pink">ki baat</span>'
+    },
+    {
+      time: 7.4,
+      plain: "Thand wali raat thi haath mein the haath",
+      html: 'Thand wali raat thi<br>haath mein <span class="highlight-pink">the haath</span>'
+    },
+    {
+      time: 10.8,
+      plain: "Tu hi pehle wali tu end wali hai",
+      html: 'Tu hi pehle wali<br>tu end <span class="highlight-pink">wali hai</span>'
+    },
+    {
+      time: 14.2,
+      plain: "Main saade kapde pehnu tu brand wali hai",
+      html: 'Main saade kapde<br>pehnu tu brand <span class="highlight-pink">wali hai</span>'
+    },
+    {
+      time: 17.6,
+      plain: "Tu dream wali hai main khwaab wala hoon",
+      html: 'Tu dream wali hai main<br>khwaab <span class="highlight-pink">wala hoon</span>'
+    },
+    {
+      time: 21.0,
+      plain: "Tu screen wali hai main kitaab wala hoon",
+      html: 'Tu screen wali hai<br>main kitaab <span class="highlight-pink">wala hoon</span>'
+    },
+    {
+      time: 24.4,
+      plain: "",
+      html: '<div class="end-heart">♡</div>'
+    }
+  ];
+
+  const duration = 26.0;
+  let elapsed = 0;
+  let isPlaying = false;
+  let timer = null;
+  const bgAudio = document.getElementById('bgAudio');
+
+  // Optional custom audio upload
+  document.getElementById('addSongBtn').onclick = () => document.getElementById('songFile').click();
+  document.getElementById('songFile').onchange = e => {
+    const file = e.target.files[0];
+    if (file) {
+      bgAudio.src = URL.createObjectURL(file);
+      document.getElementById('addSongBtn').innerText = '✓ SONG ADDED';
+    }
+  };
+
+  function formatSec(s) {
+    const sec = Math.floor(s);
+    return '0:' + (sec < 10 ? '0' + sec : sec);
+  }
+
+  function updateUI() {
+    document.getElementById('currTime').innerText = formatSec(elapsed);
+    const pct = Math.min(elapsed / duration, 1);
+    const activeBars = Math.floor(pct * bars.length);
+
+    bars.forEach((b, idx) => {
+      b.classList.toggle('played', idx < activeBars);
+      if (isPlaying && idx === activeBars) {
+        b.style.height = (40 + Math.random() * 55) + '%';
+      }
+    });
+
+    // Find current lyric index
+    let currentIndex = 0;
+    for (let i = 0; i < lyricsData.length; i++) {
+      if (elapsed >= lyricsData[i].time) {
+        currentIndex = i;
+      }
+    }
+
+    document.getElementById('prevLine').innerText = currentIndex > 0 ? lyricsData[currentIndex - 1].plain : '';
+    document.getElementById('activeLine').innerHTML = lyricsData[currentIndex].html;
+    document.getElementById('nextLine').innerText = currentIndex < lyricsData.length - 1 ? lyricsData[currentIndex + 1].plain : '';
+
+    if (elapsed >= duration) {
+      pausePlayback();
+      document.getElementById('playPauseBtn').innerText = '▶';
+    }
+  }
+
+  function startPlayback() {
+    if (elapsed >= duration) elapsed = 0;
+    isPlaying = true;
+    document.getElementById('playPauseBtn').innerText = '❚❚';
+    if (bgAudio.src) {
+      bgAudio.currentTime = elapsed;
+      bgAudio.play().catch(() => {});
+    }
+    clearInterval(timer);
+    timer = setInterval(() => {
+      elapsed += 0.1;
+      updateUI();
+    }, 100);
+  }
+
+  function pausePlayback() {
+    isPlaying = false;
+    document.getElementById('playPauseBtn').innerText = '▶';
+    if (bgAudio.src) bgAudio.pause();
+    clearInterval(timer);
+  }
+
+  // Open Surprise Transition
+  document.getElementById('openBtn').onclick = () => {
+    const intro = document.getElementById('introScreen');
+    const player = document.getElementById('playerScreen');
+    intro.style.opacity = '0';
+    intro.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+      intro.style.display = 'none';
+      player.style.display = 'block';
+      setTimeout(() => {
+        player.style.opacity = '1';
+        player.style.transform = 'translateY(0)';
+        startPlayback();
+      }, 40);
+    }, 450);
+  };
+
+  document.getElementById('playPauseBtn').onclick = () => {
+    if (isPlaying) pausePlayback();
+    else startPlayback();
+  };
+
+  document.getElementById('replayBtn').onclick = () => {
+    elapsed = 0;
+    updateUI();
+    startPlayback();
+  };
+
+  document.getElementById('muteBtn').onclick = function() {
+    bgAudio.muted = !bgAudio.muted;
+    this.innerText = bgAudio.muted ? '🔇' : '🔊';
+  };
+</script>
+</body>
+</html>
